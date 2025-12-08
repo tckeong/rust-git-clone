@@ -17,7 +17,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         .ok_or("HEAD reference not found in discovered references")?;
 
     let packfile_data = fetch_and_extract_packfile(repo_url, head_ref)?;
-    let git_objects = parse_packfile(&packfile_data)?;
+    let _deferred_deltas = parse_packfile(&packfile_data)?;
 
     Ok(())
 }

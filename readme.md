@@ -1,1 +1,1 @@
-Implement of git clone in rust, ignore the processing of delta objects
+Implement of git clone in rust, ignore the processing of delta objects, with the helps from **GEMINI**

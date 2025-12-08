@@ -19,9 +19,6 @@ pub fn decompress_object_data(
 
     // 1. Setup Decompressor
     let input_slice = &data[start_pos..];
-
-    // --- SAFE IMPLEMENTATION (Replaces the loop above) ---
-
     let mut decompressor = Decompress::new(true);
     let mut decompressed_data = Vec::with_capacity(expected_size);
 

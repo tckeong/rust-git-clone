@@ -16,14 +16,12 @@ pub enum GitObjectType {
     Invalid,
 }
 
-// You need a way to represent the Base ID for a delta
 #[derive(Debug)]
 pub enum DeltaBaseId {
     Offset(i64),  // For OFS_DELTA (Negative offset)
     Sha1(String), // For REF_DELTA (20-byte SHA-1 hash)
 }
 
-// Struct to store deferred delta objects for the second pass
 #[derive(Debug)]
 pub struct DeferredDelta {
     pub base_id: DeltaBaseId,
@@ -134,7 +132,6 @@ fn parse_packfile_header(
     // The size of delta objects is the size of the base object, not the delta instructions,
     // but the encoding here returns the size of the delta instruction stream.
     // For simplicity, we just return the decoded size here.
-
     Ok((git_obj_type, size))
 }
 
@@ -166,7 +163,6 @@ pub fn parse_packfile(data: &[u8]) -> Result<Vec<DeferredDelta>, Box<dyn Error>>
                 let base_id = DeltaBaseId::Offset(offset);
 
                 // Read the rest of the object payload (compressed delta instructions)
-                // We read until the end of the Zlib compressed block.
                 let compressed_data = read_compressed_data_to_end(&mut reader)?;
 
                 deferred_deltas.push(DeferredDelta::new(base_id, compressed_data, obj_size));
@@ -266,7 +262,7 @@ pub fn read_delta_offset(reader: &mut Cursor<&[u8]>) -> Result<i64, Box<dyn Erro
 
     // Git offset calculation is non-standard:
     // The final offset is calculated as: current_pos - decoded_value.
-    // The decoded_value is *one greater* than what the base offset needs to be.
+    // The decoded_value is one greater than what the base offset needs to be.
     // Base Offset = Current Position - Decoded Value
     // We adjust the offset calculation based on the documented Git format:
 
